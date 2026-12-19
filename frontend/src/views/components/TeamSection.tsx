@@ -2,58 +2,20 @@ import React from 'react';
 import { User } from 'lucide-react';
 import { SweepingDashedLine } from './DecorativeLines';
 
-const teamMembers = [
-  {
-    id: 1,
-    name: 'BILAL',
-    role: 'Founder & CEO',
-    image: '/founders/bilal-ceo.jpg'
-  },
-  {
-    id: 2,
-    name: 'SADAR SHANAVAS',
-    role: 'Co-Founder & COO',
-    image: '/founders/sadar-coo.jpg'
-  },
-  {
-    id: 3,
-    name: 'HILMI K T',
-    role: 'Co-Founder & CTO',
-    image: '/founders/hilmi-cto.jpg'
-  },
-  {
-    id: 4,
-    name: 'ARATHI CHANDRASEKHARAN',
-    role: 'Human Resource Manager',
-    image: '/team/arathi_cc.jpg'
-  },
-  {
-    id: 5,
-    name: 'NADA MUHAMMED',
-    role: 'Operations Associate',
-    image: '/team/nada_muhammed.jpg'
-  },
-  {
-    id: 6,
-    name: 'MUHAMMED RAJEEH A M K',
-    role: 'Operations Associate',
-    image: '/team/muhammed_rajeeh.jpg'
-  },
-  {
-    id: 7,
-    name: 'SIBIN P',
-    role: 'Full-Stack Developer',
-    image: '/team/sibin_p.png'
-  },
-  {
-    id: 8,
-    name: 'SANGEETH KARUNAKARAN',
-    role: 'Full-Stack Developer',
-    image: '/team/sangeeth_karun.jpg'
-  }
-];
+interface TeamMember {
+  id: number;
+  name: string;
+  role: string;
+  /** Path under /public, e.g. '/team/jane_doe.jpg'. A placeholder icon is shown when omitted. */
+  image?: string;
+}
+
+// The section stays hidden while this list is empty. Add members to show it again.
+const teamMembers: TeamMember[] = [];
 
 export const TeamSection: React.FC = () => {
+  if (teamMembers.length === 0) return null;
+
   return (
     <section id="team" style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#ffffff', padding: '120px 0', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
       {/* Decorative dashed line cutting through the section */}
